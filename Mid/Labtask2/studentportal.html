@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Service Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Student Service Portal</h1>
+        <p>Submit your university service requests quickly and easily.</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <section class="description">
+            <h2>Available Services</h2>
+            <p>
+                Students can request official transcripts, report lost or damaged
+                ID cards, and submit general inquiries through this portal.
+                Please complete the form below to send your request.
+            </p>
+        </section>
+
+        <section class="form-container">
+            <h2>Service Request Form</h2>
+
+            <form>
+
+                <label for="name">Student Name</label>
+                <input type="text" id="name" required>
+
+                <label for="id">Student ID</label>
+                <input type="text" id="id" maxlength="10" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+
+                <label for="service">Service Type</label>
+                <select id="service">
+                    <option>Transcript Request</option>
+                    <option>ID Card Issue</option>
+                    <option>General Inquiry</option>
+                </select>
+
+                <label>Urgency Level</label>
+
+                <div class="radio-group">
+                    <input type="radio" id="low" name="urgency">
+                    <label for="low">Low</label>
+
+                    <input type="radio" id="medium" name="urgency">
+                    <label for="medium">Medium</label>
+
+                    <input type="radio" id="high" name="urgency">
+                    <label for="high">High</label>
+                </div>
+
+                <label for="details">Additional Details</label>
+                <textarea id="details" rows="5"></textarea>
+
+                <button type="submit">Submit Request</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Student Affairs Department. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
