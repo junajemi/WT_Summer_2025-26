@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Form Validation</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#7371d7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:1200px;
+    background:rgb(235, 151, 200);
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #999;
+    border-radius:5px;
+}
+
+textarea{
+    resize:none;
+    height:200px;
+}
+
+button{
+    width:100%;
+    margin-top:50px;
+    padding:10px;
+    border:none;
+    background:#007BFF;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+}
+
+#success{
+    margin-top:20px;
+    color:green;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Contact Form</h2>
+
+<form id="contactForm">
+
+<label>Name</label>
+<input type="text" id="name">
+<span class="error" id="nameError"></span>
+
+<label>Email</label>
+<input type="text" id="email">
+<span class="error" id="emailError"></span>
+
+<label>Phone Number</label>
+<input type="text" id="phone">
+<span class="error" id="phoneError"></span>
+
+<label>Password</label>
+<input type="password" id="password">
+<span class="error" id="passwordError"></span>
+
+<label>Age</label>
+<input type="number" id="age">
+<span class="error" id="ageError"></span>
+
+<label>Message</label>
+<textarea id="message"></textarea>
+<span class="error" id="messageError"></span>
+
+<button type="submit">Register</button>
+
+</form>
+
+<div id="success"></div>
+
+</div>
+
+<script>
+
+const form=document.getElementById("contactForm");
+
+const name=document.getElementById("name");
+const email=document.getElementById("email");
+const phone=document.getElementById("phone");
+const password=document.getElementById("password");
+const age=document.getElementById("age");
+const message=document.getElementById("message");
+
+function validateName(){
+
+    let regex=/^[A-Za-z ]+$/;
+
+    if(name.value==""){
+        document.getElementById("nameError").innerHTML="Name is required";
+        return false;
+    }
+
+    if(name.value.length<3){
+        document.getElementById("nameError").innerHTML="Minimum 3 characters";
+        return false;
+    }
+
+    if(!regex.test(name.value)){
+        document.getElementById("nameError").innerHTML="Only alphabets and spaces allowed";
+        return false;
+    }
+
+    document.getElementById("nameError").innerHTML="";
+    return true;
+}
+
+function validateEmail(){
+
+    let regex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(email.value==""){
+        document.getElementById("emailError").innerHTML="Email is required";
+        return false;
+    }
+
+    if(!regex.test(email.value)){
+        document.getElementById("emailError").innerHTML="Invalid email";
+        return false;
+    }
+
+    document.getElementById("emailError").innerHTML="";
+    return true;
+}
+
+function validatePhone(){
+
+    let regex=/^\d{10}$/;
+
+    if(phone.value==""){
+        document.getElementById("phoneError").innerHTML="Phone number is required";
+        return false;
+    }
+
+    if(!regex.test(phone.value)){
+        document.getElementById("phoneError").innerHTML="Phone must contain exactly 10 digits";
+        return false;
+    }
+
+    document.getElementById("phoneError").innerHTML="";
+    return true;
+}
+
+function validatePassword(){
+
+    let regex=/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+    if(password.value==""){
+        document.getElementById("passwordError").innerHTML="Password is required";
+        return false;
+    }
+
+    if(!regex.test(password.value)){
+        document.getElementById("passwordError").innerHTML="Password must contain uppercase, lowercase, number and special character";
+        return false;
+    }
+
+    document.getElementById("passwordError").innerHTML="";
+    return true;
+}
+
+function validateAge(){
+
+    if(age.value==""){
+        document.getElementById("ageError").innerHTML="Age is required";
+        return false;
+    }
+
+    if(age.value<18){
+        document.getElementById("ageError").innerHTML="Age must be 18 or older";
+        return false;
+    }
+
+    document.getElementById("ageError").innerHTML="";
+    return true;
+}
+
+function validateMessage(){
+
+    if(message.value==""){
+        document.getElementById("messageError").innerHTML="Message is required";
+        return false;
+    }
+
+    if(message.value.length<10){
+        document.getElementById("messageError").innerHTML="Minimum 10 characters";
+        return false;
+    }
+
+    document.getElementById("messageError").innerHTML="";
+    return true;
+}
+
+name.addEventListener("input",validateName);
+email.addEventListener("input",validateEmail);
+phone.addEventListener("input",validatePhone);
+password.addEventListener("input",validatePassword);
+age.addEventListener("input",validateAge);
+message.addEventListener("input",validateMessage);
+
+form.addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    if(
+        validateName() &&
+        validateEmail() &&
+        validatePhone() &&
+        validatePassword() &&
+        validateAge() &&
+        validateMessage()
+    ){
+
+        document.getElementById("success").innerHTML=
+        "<h3>Registration Successful!</h3>"+
+        "<p><b>Name:</b> "+name.value+"</p>"+
+        "<p><b>Email:</b> "+email.value+"</p>"+
+        "<p><b>Phone:</b> "+phone.value+"</p>"+
+        "<p><b>Age:</b> "+age.value+"</p>"+
+        "<p><b>Message:</b> "+message.value+"</p>"+
+        "<br>Thank you for registering successfully.";
+
+        form.reset();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

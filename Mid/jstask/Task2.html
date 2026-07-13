@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Website</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    color:black;
+    transition:.5s;
+}
+
+.dark{
+    background:#222;
+    color:white;
+}
+
+header{
+    background:#d88be2;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+nav{
+    text-align:center;
+    margin:20px;
+}
+
+nav a{
+    text-decoration:none;
+    margin:15px;
+    color:#df49bf;
+    font-weight:bold;
+}
+
+section{
+    max-width:100%;
+    margin:auto;
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+}
+
+.dark section{
+    background:#333;
+}
+
+button{
+    padding:10px 15px;
+    cursor:pointer;
+    border:none;
+    background:#b52051;
+    color:white;
+    border-radius:5px;
+}
+
+h2{
+    margin-bottom:10px;
+}
+
+ul{
+    margin-left:20px;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Junaida Sultana Jemi</h1>
+
+<h2 id="greeting"></h2>
+
+<br>
+
+<button id="themeButton">Dark Mode</button>
+
+</header>
+
+<nav>
+
+<a href="#about">About</a>
+
+<a href="#skills">Skills</a>
+
+<a href="#projects">Projects</a>
+
+<a href="#contact">Contact</a>
+
+</nav>
+
+<section id="about">
+
+<h2>About Me</h2>
+
+<p>
+I am a Computer Science and Engineering student at AIUB.
+I enjoy Web Development, UI/UX Design, JavaScript, HTML, CSS and Figma.
+</p>
+
+</section>
+
+<section id="skills">
+
+<h2>Skills</h2>
+
+<ul>
+
+<li>HTML</li>
+
+<li>CSS</li>
+
+<li>JavaScript</li>
+
+<li>Figma</li>
+
+<li>C++</li>
+
+</ul>
+
+</section>
+
+<section id="projects">
+
+<h2>Projects</h2>
+
+<ul>
+
+<li>Contact Form Validation</li>
+
+<li>Portfolio Website</li>
+
+<li>Turf Schedule Management System</li>
+
+</ul>
+
+</section>
+
+<section id="contact">
+
+<h2>Contact</h2>
+
+<p>Email: junaida@gg.com</p>
+
+<p>Phone: 0123456789</p>
+
+</section>
+
+<footer>
+
+<p>© 2026 Junaida Sultana Jemi</p>
+
+</footer>
+
+<script>
+
+const button=document.getElementById("themeButton");
+
+button.onclick=function(){
+
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")){
+
+        button.innerHTML="Light Mode";
+
+    }
+
+    else{
+
+        button.innerHTML="Dark Mode";
+
+    }
+
+}
+
+let hour=new Date().getHours();
+
+let greeting="";
+
+if(hour<12){
+
+    greeting="Good Morning";
+
+}
+
+else if(hour<18){
+
+    greeting="Good Afternoon";
+
+}
+
+else{
+
+    greeting="Good Evening";
+
+}
+
+document.getElementById("greeting").innerHTML=greeting;
+
+</script>
+
+</body>
+</html>
